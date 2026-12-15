@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulador SVD · Ejercicio 19 · BJS Tecnologías y Soluciones</title>
+<meta name="claude:search" content="Simulador interactivo del ejercicio 19 de álgebra lineal: SVD truncada y energía retenida. Se cambian los valores singulares y el número de componentes, y un asistente de chat responde preguntas y recalcula. Pensado para celular y computadora.">
+<style>
+:root{--bg:#0b1020;--card:#151c33;--tx:#eef1fb;--mu:#8f9bc0;--ln:#27304f;--ac:#5ee1c4;--ac2:#7c8cff;--bad:#ff7a7a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f5fc;--card:#fff;--tx:#14192e;--mu:#58638a;--ln:#d9def0;--ac:#0a9c80;--ac2:#4458e0;--bad:#d33}}
+:root[data-theme="light"]{--bg:#f3f5fc;--card:#fff;--tx:#14192e;--mu:#58638a;--ln:#d9def0;--ac:#0a9c80;--ac2:#4458e0;--bad:#d33}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:16px 14px 28px;display:grid;gap:14px}
+@media(min-width:900px){.w{grid-template-columns:1.1fr .9fr;align-items:start}.hd{grid-column:1/-1}}
+.hd .k{color:var(--ac);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(24px,6vw,34px);margin:.15em 0;line-height:1.15}.mu{color:var(--mu);font-size:14px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:14px 16px}
+h2{font-size:15px;margin:0 0 10px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}
+.in{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.in label{font-size:13px;color:var(--mu)}.in input{width:100%;font:700 20px system-ui;padding:10px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--tx)}
+.ks{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
+button{font:inherit;cursor:pointer}.kb{width:46px;height:42px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font-weight:700}.kb.on{background:var(--ac);color:#0b1020;border-color:var(--ac)}
+.big{font-size:clamp(44px,13vw,64px);font-weight:900;color:var(--ac);line-height:1}
+.badge{display:inline-block;padding:4px 12px;border-radius:99px;font-weight:700;font-size:13px;margin-left:8px;vertical-align:middle}
+.ok{background:color-mix(in srgb,var(--ac) 25%,transparent);color:var(--ac)}.no{background:color-mix(in srgb,var(--bad) 25%,transparent);color:var(--bad)}
+.bars{display:grid;gap:8px;margin-top:6px}.br{display:grid;grid-template-columns:34px 1fr 54px;gap:8px;align-items:center;font-size:14px}
+.tr{height:16px;border-radius:9px;background:var(--ln);overflow:hidden}.tr div{height:100%;border-radius:9px;transition:width .6s}
+.st{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:n}.st li{counter-increment:n;display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--ln);border-radius:12px;font-family:ui-monospace,Menlo,monospace;font-size:14px;overflow-x:auto}
+.st li:before{content:counter(n);flex:0 0 26px;height:26px;border-radius:50%;background:var(--ac2);color:#fff;display:grid;place-items:center;font:700 13px system-ui}
+#log{height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:2px}
+.m{max-width:88%;padding:9px 12px;border-radius:14px;white-space:pre-line;overflow-wrap:anywhere;font-size:15px;animation:u .3s}
+@keyframes u{from{opacity:0;transform:translateY(8px)}}
+.b{background:var(--bg);border:1px solid var(--ln);align-self:flex-start}.u{background:var(--ac2);color:#fff;align-self:flex-end}
+.ch{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.ch button{border:1px solid var(--ac2);background:transparent;color:var(--ac2);border-radius:99px;padding:6px 11px;font-size:13px}
+.sd{display:flex;gap:8px}.sd input{flex:1;min-width:0;padding:11px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit}.sd button{padding:0 16px;border:0;border-radius:12px;background:var(--ac);color:#0b1020;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="hd"><div class="k">BJS Tecnologías y Soluciones · Minería de Datos y NLP</div><h1>Simulador SVD · Ejercicio 19</h1><div class="mu">Cambia los valores singulares o pregúntale al asistente: todo se recalcula al instante.</div></div>
+<div style="display:grid;gap:14px">
+<div class="card"><h2>Valores singulares</h2>
+<div class="in"><div><label for="s1">σ₁</label><input id="s1" type="number" inputmode="decimal" min="0" step="any" value="8"></div><div><label for="s2">σ₂</label><input id="s2" type="number" inputmode="decimal" min="0" step="any" value="3"></div><div><label for="s3">σ₃</label><input id="s3" type="number" inputmode="decimal" min="0" step="any" value="1"></div></div>
+<div class="ks"><span class="mu">Componentes que se conservan (k):</span><button class="kb on" data-k="1">1</button><button class="kb" data-k="2">2</button><button class="kb" data-k="3">3</button></div></div>
+<div class="card"><h2>Energía retenida</h2><div><span class="big" id="pct"></span><span class="badge" id="bd"></span></div><div class="bars" id="bars"></div></div>
+<div class="card"><h2>Paso a paso</h2><ol class="st" id="st"></ol></div>
+</div>
+<div class="card"><h2>Asistente del ejercicio 19</h2><div id="log" aria-live="polite"></div>
+<div class="ch" id="ch"></div>
+<div class="sd"><input id="q" placeholder="Escribe tu pregunta…" autocomplete="off"><button id="go">Enviar</button></div></div>
+</div>
+<script>
+let s=[8,3,1],k=1;const $=i=>document.getElementById(i),f=x=>String(+x.toFixed(2)),COL=['#5ee1c4','#7c8cff','#ffb454'];
+const sq=x=>x*x;
+function calc(){const E=s.map(sq),T=E.reduce((a,b)=>a+b,0),R=E.slice(0,k).reduce((a,b)=>a+b,0);return{E,T,R,p:T?R/T*100:0}}
+function render(){const{E,T,R,p}=calc();
+ s.forEach((v,i)=>{if(document.activeElement!==$('s'+(i+1)))$('s'+(i+1)).value=v});
+ document.querySelectorAll('.kb').forEach(b=>b.classList.toggle('on',+b.dataset.k==k));
+ $('pct').textContent=f(p)+' %';const bd=$('bd');bd.textContent=p>=85?'supera 85 %':'bajo 85 %';bd.className='badge '+(p>=85?'ok':'no');
+ $('bars').innerHTML=E.map((e,i)=>`<div class="br"><span>σ${i+1}²</span><div class="tr"><div style="width:${T?e/T*100:0}%;background:${COL[i]};opacity:${i<k?1:.3}"></div></div><span>${f(e)}</span></div>`).join('');
+ const ret=E.slice(0,k).map((e,i)=>`σ${i+1}²`).join(' + ');
+ $('st').innerHTML=[`${s.map(v=>f(v)+'²').join(' + ')}<br>${E.map(f).join(' + ')} = ${f(T)}`,`${ret} = ${E.slice(0,k).map(f).join(' + ')} = ${f(R)}`,`${f(R)} ÷ ${f(T)} ≈ ${(T?R/T:0).toFixed(4)} → ${f(p)} %`].map(x=>`<li><span>${x}</span></li>`).join('')}
+function setS(a){s=a.sort((x,y)=>y-x);render()}
+['s1','s2','s3'].forEach((id,i)=>$(id).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>=0){s[i]=v;render()}}));
+['s1','s2','s3'].forEach(id=>$(id).addEventListener('change',()=>setS([...s])));
+document.querySelectorAll('.kb').forEach(b=>b.onclick=()=>{k=+b.dataset.k;render()});
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function bot(t){const n=norm(t),{E,T,R,p}=calc();
+ const nums=(n.match(/\d+(?:[.,]\d+)?/g)||[]).map(x=>parseFloat(x.replace(',','.')));
+ if(/(sigma|σ|valores|usa|cambia|pon)/.test(n)&&nums.length>=3&&!/componente/.test(n)){setS(nums.slice(0,3));const c=calc();return`Listo. Ahora σ = ${s.map(f).join(', ')}.\nEnergía total = ${f(c.T)}. Con k = ${k} se retiene ${f(c.p)} %.`}
+ const km=n.match(/(?:k\s*=?\s*|rango\s*|con\s*|conserva\w*\s*|quedo\s*)([123])\b|([123])\s*componente/);
+ if(km){k=+(km[1]||km[2]);render();const c=calc();return`Con k = ${k} conservas ${f(c.R)} de ${f(c.T)} de energía: ${f(c.p)} %.\n${c.p>=85?'Supera':'No alcanza'} el umbral de 85 %.`}
+ if(/85|umbral|cumple|suficiente/.test(n))return`Umbral de LSA: conservar los componentes que superen 85 % de energía.\nCon k = ${k}: ${f(p)} % → ${p>=85?'sí cumple':'no cumple'}.${p<85?'\nPrueba k = '+Math.min(3,k+1)+'.':''}`;
+ if(/paso|procedimiento|resuel|como se|calcul/.test(n))return`1) Energía total: ${s.map(v=>f(v)+'²').join(' + ')} = ${f(T)}\n2) Energía retenida (k = ${k}): ${f(R)}\n3) Proporción: ${f(R)} ÷ ${f(T)} ≈ ${(T?R/T:0).toFixed(4)} → ${f(p)} %`;
+ if(/total/.test(n))return`La energía total es la suma de los cuadrados: ${E.map(f).join(' + ')} = ${f(T)}.`;
+ if(/pierd|descart|perdid|error/.test(n))return`Se descartan ${f(T-R)} unidades de energía (${f(100-p)} %). Es el costo de reducir dimensiones.`;
+ if(/departamento|donde|nlp|lsa|usa|aplic/.test(n))return`Departamento: Minería de Datos y Procesamiento de Lenguaje Natural (NLP).\nEn LSA se proyectan las matrices de texto sobre los k mayores valores singulares (más de 85 % de energía): se compara el significado de los documentos y se ahorra memoria.`;
+ if(/svd|valor singular|que es|energia/.test(n))return`La SVD descompone una matriz en componentes ordenados por importancia (σ₁ ≥ σ₂ ≥ σ₃). La energía de cada uno es σ². Quedarse con los primeros k es una aproximación de rango k.`;
+ return`Puedo explicarte el paso a paso, la energía total, la perdida, el umbral de 85 % o el departamento. También: «usa 10, 4 y 2» o «conserva 2 componentes».`}
+const log=$('log');
+function say(t,c){const d=document.createElement('div');d.className='m '+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function ask(t){t=t.trim();if(!t)return;say(t,'u');setTimeout(()=>say(bot(t),'b'),350)}
+$('go').onclick=()=>{ask($('q').value);$('q').value=''};$('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
+['¿Cómo se resuelve?','¿Cumple el 85 %?','Conserva 2 componentes','¿Qué se pierde?','Usa 10, 4 y 2','¿En qué departamento se usa?'].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>ask(t);$('ch').appendChild(b)});
+say('Hola, soy el asistente del ejercicio 19. Cambia los valores de arriba o pregúntame lo que quieras.','b');render();
+</script>
+</body>
+</html>
